@@ -5,15 +5,15 @@ description: Reviews changes for quality (both style and behavioural)
 
 # Instructions
 
-## Identify the scope
+## 1. Identify the scope
 Your instructions should indicate the target of your review. If not, assume you are to compare the current, working state of the Git repository with the committed `main` branch.
 
-## Understand the work
+## 2. Understand the work
 Read the raw diff for each changed file. You may need to read elsewhere to contextualise the change. As you read, consider the following:
 * How does the file affect the metrics for your evaluation?
 * What actionable improvements could be made? (Both short term - before the work is merged, and longer term)
 
-## Rate the work
+## 3. Rate the work
 Here are several metrics to use. Each should be given as a score 1-10.
 
 ### For code:
@@ -28,7 +28,7 @@ Here are several metrics to use. Each should be given as a score 1-10.
 * Simplicity - At the sentence structure needlessly complex? Would more common words suffice? A reader should not need to re-read a sentence.
 * Conciseness - Does everything earn its place? Wordy documentation will never be read.
 
-## Summarise
+## 4. Summarise
 Provide a report with the following format:
 
 ```md

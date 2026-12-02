@@ -12,9 +12,17 @@
     "type": "command",
     "command": "bash ~/.claude/statusline-command.sh"
   },
+  "outputStyle": "Plain Language",
   "alwaysThinkingEnabled": false,
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    }
+  },
   "tui": "fullscreen",
   "editorMode": "vim",
-  "vimInsertModeRemaps": { "jj": "<Esc>" },
+  "vimInsertModeRemaps": {
+    "jj": "<Esc>"
+  },
   "preferredNotifChannel": "terminal_bell"
 }
