@@ -19,14 +19,6 @@ end
 keymap("n", "<C-u>", "<C-u>zz")
 keymap("n", "<C-d>", "<C-d>zz")
 
--- Better regex
-keymap("n", "/", "/\\v")
-keymap("v", "/", "/\\v")
-vim.cmd([[cnoremap %s/ %smagic/]])
-vim.cmd([[cnoremap \>s/ \>smagic/]])
-keymap("n", ":g/", ":g/\\v")
-keymap("n", ":g//", ":g//")
-
 -- Split navigation
 keymap("n", "<C-h>", "<C-w>h")
 keymap("n", "<C-l>", "<C-w>l")
