@@ -16,3 +16,15 @@ vim.api.nvim_create_autocmd("TextYankPost", {
         vim.highlight.on_yank()
     end
 })
+
+-- Allow <Esc> to work in rnvimr
+vim.api.nvim_create_autocmd("FileType", {
+    pattern = "rnvimr",
+    callback = function()
+        vim.keymap.set("t", "<Esc>", "<Esc>", {
+            buffer = true,
+            noremap = true,
+            silent = true,
+        })
+    end,
+})
