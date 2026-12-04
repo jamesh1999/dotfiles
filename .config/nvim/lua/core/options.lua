@@ -24,6 +24,11 @@ vim.opt.wrap = false
 vim.opt.sidescrolloff = 8
 vim.opt.pumheight = 10
 vim.opt.undofile = true
+vim.opt.foldmethod = "expr"
+vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.opt.foldtext = ""
+vim.opt.foldlevel = 4
+vim.opt.foldnestmax = 4
 
 vim.diagnostic.config({
     severity_sort = true,

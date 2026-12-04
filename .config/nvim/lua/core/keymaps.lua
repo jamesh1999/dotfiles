@@ -6,6 +6,8 @@ local keymap = vim.keymap.set
 keymap("n", "<Esc>", "<cmd>nohlsearch<CR>", {desc = "Clear search highlighting"})
 keymap("i", "jj", "<Esc>", {desc = "Insert jj to escape"})
 
+keymap("n", "Y", "y$")
+
 -- Disable arrow keys
 local modes = { "n", "i" }
 for _, mode in ipairs(modes) do
