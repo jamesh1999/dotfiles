@@ -13,7 +13,7 @@ vim.api.nvim_create_autocmd({'BufEnter', 'BufWinEnter'}, {
 -- Highlight yanked text
 vim.api.nvim_create_autocmd("TextYankPost", {
     callback = function()
-        vim.highlight.on_yank()
+        vim.hl.hl_op({higroup = "Visual"})
     end
 })
 
