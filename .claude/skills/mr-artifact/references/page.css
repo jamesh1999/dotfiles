@@ -1,0 +1,250 @@
+:root {
+  --bg: var(--ge-bg);
+  --fg: var(--ge-fg);
+  --muted: var(--ge-fg-muted);
+  --rule: var(--ge-hairline);
+  --rule-soft: var(--ge-hairline-soft);
+  --accent: var(--ge-indigo);
+  --mark: var(--ge-lime);
+  --mark-ink: var(--ge-black);
+
+  @media (prefers-color-scheme: dark) {
+    &:not([data-theme="light"]) {
+      --bg: var(--ge-app-bg);
+      --fg: var(--ge-app-fg);
+      --muted: var(--ge-app-fg-muted);
+      --rule: var(--ge-app-fg);
+      --rule-soft: var(--ge-app-border);
+      --accent: var(--ge-lime);
+      color-scheme: dark;
+    }
+  }
+
+  &[data-theme="dark"] {
+    --bg: var(--ge-app-bg);
+    --fg: var(--ge-app-fg);
+    --muted: var(--ge-app-fg-muted);
+    --rule: var(--ge-app-fg);
+    --rule-soft: var(--ge-app-border);
+    --accent: var(--ge-lime);
+    color-scheme: dark;
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 15px/1.5 var(--font-sans);
+}
+
+main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 72px;
+  display: grid;
+  gap: 36px;
+}
+
+.mr-header {
+  display: grid;
+  gap: 12px;
+
+  & h1 {
+    margin: 0;
+    font: 600 clamp(26px, 5vw, 38px)/1.05 var(--font-sans);
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  & .ticket {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 2px 8px;
+    background: var(--mark);
+    color: var(--mark-ink);
+    font: 400 0.62em/1.2 var(--font-mono);
+    text-decoration: none;
+    vertical-align: middle;
+
+    &:hover {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+  }
+
+  & .summary {
+    margin: 0;
+    max-width: 65ch;
+    font-size: 17px;
+  }
+
+  & .byline {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+}
+
+section {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+
+  & h2 {
+    margin: 0;
+    font: 600 20px/1.1 var(--font-sans);
+    text-transform: uppercase;
+    text-wrap: balance;
+
+    & code {
+      text-transform: none;
+    }
+  }
+
+  & h3 {
+    margin: 0;
+    color: var(--muted);
+    font: 500 13px/1.2 var(--font-sans);
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+}
+
+p {
+  margin: 0;
+  max-width: 68ch;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  max-width: 72ch;
+
+  li > & {
+    margin-top: 6px;
+    gap: 4px;
+  }
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: var(--accent);
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+
+  & th {
+    padding: 8px 12px 8px 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--muted);
+    font: 500 11px/1.2 var(--font-sans);
+    letter-spacing: 0.01em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  & td {
+    padding: 10px 12px 10px 0;
+    border-bottom: 1px solid var(--rule-soft);
+    vertical-align: top;
+
+    &:first-child {
+      white-space: nowrap;
+    }
+  }
+}
+
+.diagram {
+  overflow-x: auto;
+  border: 1px solid var(--rule-soft);
+
+  & svg {
+    display: block;
+    width: 100%;
+    min-width: 640px;
+    height: auto;
+
+    & .box {
+      fill: var(--bg);
+      stroke: var(--fg);
+      stroke-width: 1;
+
+      &.new {
+        stroke: var(--accent);
+        stroke-width: 2;
+      }
+    }
+
+    & .frame {
+      fill: none;
+      stroke: var(--muted);
+      stroke-dasharray: 5 4;
+      stroke-width: 1;
+    }
+
+    & .t {
+      fill: var(--fg);
+      font: 600 13px var(--font-sans);
+    }
+
+    & .s {
+      fill: var(--muted);
+      font: 400 11.5px var(--font-mono);
+    }
+
+    & .lbl {
+      fill: var(--fg);
+      font: 400 12px var(--font-mono);
+      paint-order: stroke;
+      stroke: var(--bg);
+      stroke-width: 5px;
+      stroke-linejoin: round;
+    }
+
+    & .edge {
+      fill: none;
+      stroke: var(--fg);
+      stroke-width: 1.25;
+    }
+
+    & .head {
+      fill: var(--fg);
+    }
+
+    & .badge {
+      fill: var(--mark);
+      stroke: var(--mark-ink);
+      stroke-width: 1;
+    }
+
+    & .badge-t {
+      fill: var(--mark-ink);
+      font: 600 12px var(--font-sans);
+    }
+  }
+}

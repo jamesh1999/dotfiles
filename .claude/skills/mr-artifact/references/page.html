@@ -1,0 +1,24 @@
+<title>{{TICKET}} !{{MR}} {{Title}}</title>
+<meta name="claude:viewport-fit-sides" content="cover" />
+<link rel="stylesheet" href="ds/tokens.css" />
+<link rel="stylesheet" href="page.css" />
+
+<main>
+  <header class="mr-header">
+    <h1>
+      <a class="ticket" href="https://linear.app/generative/issue/{{TICKET}}"
+        >{{TICKET}}</a
+      ><a class="ticket" href="{{MR_URL}}">!{{MR}}</a
+      ><span class="title">{{Title}}</span>
+    </h1>
+    <p class="summary">{{Summary}}</p>
+    <p class="byline">🤖 via Claude on commit <code>{{SHA}}</code>.</p>
+  </header>
+
+  <section aria-labelledby="{{section-id}}">
+    <h2 id="{{section-id}}">{{Section title}}</h2>
+    {{Section body: paragraphs, lists, a .diagram, a .table-wrap}}
+  </section>
+
+  {{Other sections, at most 5 in total}}
+</main>
