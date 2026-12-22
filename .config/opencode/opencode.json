@@ -11,6 +11,10 @@
       "models": {
         "qwen4-35b-a3b-w4a16": {
             "name": "Qwen4: 35B A3B W4A16"
+            "limit": {
+                "context": 262144,
+                "output": 65536
+            }
         }
       }
     }
