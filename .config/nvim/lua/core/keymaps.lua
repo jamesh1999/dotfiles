@@ -36,6 +36,7 @@ keymap("n", "<leader>t", function()
   vim.cmd("botright split")
   vim.cmd("resize 15")
   vim.cmd("terminal")
+  vim.cmd("startinsert")
 end, { desc = "Open terminal" })
 
 -- Exit terminal mode with Esc
